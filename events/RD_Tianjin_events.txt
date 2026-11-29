@@ -1900,7 +1900,7 @@ country_event = { #Yin Rugeng event for swap with Kemin
 	}
 }
 
-country_event = { #
+country_event = { #Great Way Event
 	id = rd_tianjin.46
 	immediate = {log = "[GetDateText]: [Root.GetName]: event rd_tianjin.46"}
 	title = rd_tianjin.46.title
@@ -1911,7 +1911,31 @@ country_event = { #
 	option = { #
 		name = rd_tianjin.46.a
 		ai_chance = { base = 100 }
+		add_popularity = {
+			ideology = ROOT
+			popularity = 0.05
+		}
+		add_political_power = 25
 		
+	}
+	
+	option = { #Lets Support the Movement
+		name = rd_tianjin.46.b
+		ai_chance = { base = 100 }
+		set_country_flag = TIA_support_great_way
+		add_popularity = {
+			ideology = ROOT
+			popularity = 0.05
+		}
+		add_political_power = 25
+		if = {
+			limit = {
+				NOT = {
+					has_government = national_populist
+				}
+			}
+			add_natpop_to_coalition = yes
+		}
 	}
 }
 
@@ -1926,7 +1950,140 @@ country_event = { #
 	option = { #
 		name = rd_tianjin.47.a
 		ai_chance = { base = 100 }
-		
+		trigger = {
+			OR = {
+				has_country_leader = {
+					name = "Wen Shizhen"
+					ruling_only = yes
+				}
+				has_country_leader = {
+					name = "Gao Lingwei"
+					ruling_only = yes
+				}
+			}
+		}
+		set_country_leader_ideology = marlib_oligarchy_subtype
+	}
+	
+	option = { #
+		name = rd_tianjin.47.b
+		ai_chance = { base = 100 }
+		trigger = {
+			OR = {
+				has_country_leader = {
+					name = "Wen Shizhen"
+					ruling_only = yes
+				}
+				has_country_leader = {
+					name = "Gao Lingwei"
+					ruling_only = yes
+				}
+			}
+		}
+		set_country_leader_ideology = pan_asianism_subtype
+	}
+	
+	option = { #
+		name = rd_tianjin.47.c
+		ai_chance = { base = 100 }
+		trigger = {
+			OR = {
+				has_country_leader = {
+					name = "Rong Zhen"
+					ruling_only = yes
+				}
+				has_country_leader = {
+					name = "Wang Kemin"
+					ruling_only = yes
+				}
+			}
+		}
+		set_country_leader_ideology = pataut_pan_asianism_subtype
+	}
+	
+	option = { #
+		name = rd_tianjin.47.d
+		ai_chance = { base = 100 }
+		trigger = {
+			has_country_leader = {
+					name = "Rong Zhen"
+					ruling_only = yes
+				}
+		}
+		set_country_leader_ideology = pataut_warlordism_subtype
+	}
+	
+	option = { #
+		name = rd_tianjin.47.e
+		ai_chance = { base = 100 }
+		trigger = {
+			has_country_leader = {
+					name = "Pan Yugui"
+					ruling_only = yes
+				}
+		}
+		set_country_leader_ideology = pataut_oligarchy_subtype
+	}
+	
+	option = { #
+		name = rd_tianjin.47.f
+		ai_chance = { base = 100 }
+		trigger = {
+			has_country_leader = {
+					name = "Pan Yugui"
+					ruling_only = yes
+				}
+		}
+		set_country_leader_ideology = pataut_security_state_subtype
+	}
+	
+	option = { #
+		name = rd_tianjin.47.g
+		ai_chance = { base = 100 }
+		trigger = {
+			has_country_leader = {
+					name = "Wang Kemin"
+					ruling_only = yes
+				}
+		}
+		set_country_leader_ideology = pataut_neo_citizenism_subtype
+	}
+	
+	option = { #
+		name = rd_tianjin.47.h
+		ai_chance = { base = 100 }
+		trigger = {
+			has_country_leader = {
+					name = "Yin Rugeng"
+					ruling_only = yes
+				}
+		}
+		set_country_leader_ideology = natpop_pan_asianism_subtype
+	}
+	
+	option = { #
+		name = rd_tianjin.47.i
+		ai_chance = { base = 100 }
+		trigger = {
+			has_country_leader = {
+					name = "Yin Rugeng"
+					ruling_only = yes
+				}
+		}
+		set_country_leader_ideology = natpop_oligarchy_subtype
+	}
+	
+	option = { #
+		name = rd_tianjin.47.j
+		ai_chance = { base = 100 }
+		trigger = {
+			has_country_leader = {
+					name = "Yin Rugeng"
+					ruling_only = yes
+				}
+			has_country_leader = TIA_support_great_way
+		}
+		set_country_leader_ideology = great_way_subtype
 	}
 }
 

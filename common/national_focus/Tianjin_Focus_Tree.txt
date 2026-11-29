@@ -1720,8 +1720,27 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = {focus = TIA_national_re_org_committee }
+		available = {
+			OR = {
+				has_country_leader = {
+					name = "Wen Shizhen"
+					ruling_only = yes
+				}
+				has_country_leader = {
+					name = "Gao Lingwei"
+					ruling_only = yes
+				}
+			}
+		}
 		completion_reward = {
-			
+			add_popularity = {
+				ideology = market_liberal
+				popularity = 0.05
+			}
+			add_political_power = 25
+			add_ideas = {
+				TIA_restored_beiyang
+			}
 		}
 	}
 	focus = {
@@ -1735,7 +1754,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = {focus = TIA_restored_beiyang }
 		completion_reward = {
-			
+			add_ideas = {
+				TIA_fengtian_oligarchs
+			}
 		}
 	}
 	##Rong Zhen, Pan Yugui
@@ -1748,9 +1769,23 @@ focus_tree = {
 		cost = 5
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			OR = {
+				has_country_leader = {
+					name = "Rong Zhen"
+					ruling_only = yes
+				}
+				has_country_leader = {
+					name = "Pan Yugui"
+					ruling_only = yes
+				}
+			}
+		}
 		prerequisite = {focus = TIA_national_re_org_committee }
 		completion_reward = {
-			
+			add_ideas = {
+				TIA_eyes_watch
+			}
 		}
 	}
 	focus = {
@@ -1764,7 +1799,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = {focus = TIA_eyes_watch }
 		completion_reward = {
-			
+			add_ideas = {
+				TIA_cen_guidance_dep
+			}
 		}
 	}
 	
@@ -1778,9 +1815,23 @@ focus_tree = {
 		cost = 5
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			OR = {
+				has_country_leader = {
+					name = "Yin Rugeng"
+					ruling_only = yes
+				}
+				has_country_leader = {
+					name = "Wang Kemin"
+					ruling_only = yes
+				}
+			}
+		}
 		prerequisite = {focus = TIA_national_re_org_committee }
 		completion_reward = {
-			
+			add_ideas = {
+				TIA_anti_syndie_1
+			}
 		}
 	}
 	
@@ -1795,7 +1846,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = {focus = TIA_against_syndie_shield }
 		completion_reward = {
-			
+			add_ideas = {
+				TIA_common_unity
+			}
 		}
 	}
 	focus = {
@@ -1809,7 +1862,21 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = {focus = TIA_against_syndie_shield focus = TIA_eyes_watch focus = TIA_restored_beiyang }
 		completion_reward = {
-			
+			if = {
+				limit = {
+					has_idea = TIA_japanese_inflence_2
+				}
+				swap_ideas = {
+					remove_idea = TIA_japanese_inflence_2
+					add_idea = TIA_japanese_inflence_3
+				}
+			}
+			else = {
+				swap_ideas = {
+					remove_idea = TIA_new_economic_ownership
+					add_idea = TIA_new_economic_ownership_1
+				}
+			}
 		}
 	}
 	
@@ -1825,7 +1892,10 @@ focus_tree = {
 		prerequisite = {focus = TIA_fengtian_oligarchs focus = TIA_central_guidance_department focus = TIA_common_unity }
 		prerequisite = {focus = TIA_expand_economic_association  }
 		completion_reward = {
-			
+			add_timed_idea = {
+				idea = TIA_anti_syndie_zeal
+				days = 90
+			}
 		}
 	}
 	
@@ -1841,7 +1911,10 @@ focus_tree = {
 		prerequisite = {focus = TIA_fengtian_oligarchs focus = TIA_central_guidance_department focus = TIA_common_unity }
 		prerequisite = {focus = TIA_expand_economic_association  }
 		completion_reward = {
-			
+			add_timed_idea = {
+				idea = TIA_warlord_reachout
+				days = 180
+			}
 		}
 	}
 	
@@ -1857,7 +1930,7 @@ focus_tree = {
 		prerequisite = {focus = TIA_sharpan_swords  }
 		prerequisite = {focus = TIA_warlord_remnants  }
 		completion_reward = {
-			
+			country_event = rd_tianjin.46
 		}
 	}
 	
@@ -1872,7 +1945,20 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = {focus = TIA_against_syndie_shield focus = TIA_eyes_watch focus = TIA_restored_beiyang }
 		completion_reward = {
-			
+			if = {
+				limit = {
+					has_idea = TIA_new_peoples_association_alliance
+				}
+				swap_ideas = {
+					remove_idea = TIA_new_peoples_association_alliance
+					add_idea = TIA_new_peoples_association_alliance_1
+				}
+			}
+			else = {
+				add_ideas = {
+					TIA_new_peoples_association_alliance
+				}
+			}
 		}
 	}
 	
@@ -1888,7 +1974,9 @@ focus_tree = {
 		prerequisite = {focus = TIA_fengtian_oligarchs focus = TIA_central_guidance_department focus = TIA_common_unity }
 		prerequisite = {focus = TIA_united_people_association  }
 		completion_reward = {
-			
+			add_ideas = {
+				TIA_agriculture_company
+			}
 		}
 	}
 	
@@ -1904,7 +1992,10 @@ focus_tree = {
 		prerequisite = {focus = TIA_fengtian_oligarchs focus = TIA_central_guidance_department focus = TIA_common_unity }
 		prerequisite = {focus = TIA_united_people_association  }
 		completion_reward = {
-			
+			add_timed_idea = {
+				idea = TIA_tobacco_monopoly
+				days = 180
+			}
 		}
 	}
 	
@@ -1920,7 +2011,9 @@ focus_tree = {
 		prerequisite = {focus = TIA_agricultural_reclamation_company  }
 		prerequisite = {focus = TIA_monopolize_tobacco_industry  }
 		completion_reward = {
-			
+			add_ideas = {
+				TIA_centralization_industry
+			}
 		}
 	}
 	
@@ -1936,7 +2029,10 @@ focus_tree = {
 		prerequisite = {focus = TIA_central_management_plan  }
 		prerequisite = {focus = TIA_great_way_alliance  }
 		completion_reward = {
-			
+			country_event = rd_tianjin.47
+			add_ideas = {
+				TIA_anti_syndie_friendship
+			}
 		}
 	}
 }
