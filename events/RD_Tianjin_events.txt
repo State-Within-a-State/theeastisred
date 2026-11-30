@@ -898,6 +898,41 @@ country_event = { #Leader Election Thing for Li Dazhao
 				ideology = socialist_feminism_subtype
 			}
 	}
+	option = { #
+		name = rd_tianjin.24.e
+		ai_chance = { base = 100 }
+		trigger = {
+			has_country_flag = TIA_red_spear_alliance
+		}
+		remove_all_ministers = yes
+		add_ideas = {
+		TIA_Wang_Guohua_hog_rso
+		TIA_Liu_Qingyang_eco_rso
+		TIA_Wang_Yizhi_for_tot
+		TIA_Xia_Zhixu_sec_tot
+		}
+		set_politics = {
+			ruling_party = radical_socialist
+		}
+		add_popularity = {
+			ideology = radical_socialist
+			popularity = 0.3
+		}
+		add_tot_to_coalition = yes
+		create_country_leader = {
+				name = "Wang Guohua"
+				picture = "gfx/leaders/TIA/Portrait_TIA_Wang_Guohua.png"
+				expire = "1.1.1"
+				ideology = agrarian_socialism_subtype
+			}
+
+		set_party_name = {
+			ideology = radical_socialist
+			long_name = TIA_communist_party_long
+			name = TIA_communist_party
+		}
+	}
+	
 }
 
 country_event = { #
@@ -2238,7 +2273,7 @@ country_event = { #Peasant Cult Uprisings - Hubei
 	}
 }
 
-country_event = { #
+country_event = { #Flavour Event About Communists Influencing the Red Spears
 	id = rd_tianjin.50
 	immediate = {log = "[GetDateText]: [Root.GetName]: event rd_tianjin.50"}
 	title = rd_tianjin.50.title
@@ -2246,10 +2281,29 @@ country_event = { #
 	#picture = 
 	
 	is_triggered_only = yes
-	option = { #
+	option = { #We should not support these bandits
 		name = rd_tianjin.50.a
 		ai_chance = { base = 100 }
 		
+	}
+	option = { #
+		name = rd_tianjin.50.b
+		ai_chance = { base = 100 }
+		set_country_flag = TIA_red_spear_alliance
+		create_corps_commander = {
+				name = "Wang Guohua "
+				portrait_path = "gfx/leaders/TIA/Portrait_TIA_Wang_Guohua.png"
+				traits = {
+				
+				infantry_officer
+				guerilla_officer
+				}
+				skill = 2
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 2
+			}
 	}
 }
 
